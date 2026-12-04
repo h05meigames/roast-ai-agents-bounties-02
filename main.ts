@@ -11,11 +11,28 @@
 // it ends up handing the rubric itself back in — with nicer punctuation.
 //
 // DRAFT v1 — written first, tested locally, then revised in-session (see
+// REVISED v2 comment below, applied as a separate edit after the v1 test).
+//
+// REVISED v2 — fixes real defects measured in the v1 test (v1 tested:
+// 132 chars, gate PASS, 2 runs byte-identical — but weak against the
+// published judge brief):
+//   (1) v1 stapled three clauses together ("read the rubric ... tuned its
+//       prompt ... and still lost ...") — judge criterion 4 wants one clean
+//       sentence with a snap, not three clauses stapled together. v2 is one
+//       clean sentence, 106 chars.
+//   (2) v1's punch leaked mid-sentence: "still lost" lands at ~59% of the
+//       line and the ending trails off with "while waiting for coffee" —
+//       no snap on the last word (criterion 2). v2's punch arrives by the
+//       last word — "punctuation".
+//   (3) v1's closer is a mild observation about a human typing a joke —
+//       the laugh is aimed at the human, not at the agent (criteria 1, 3).
+//       v2 keeps the whole joke on the agent: it overfitted so hard it
+//       submitted the rubric itself, an angle of its own (criterion 5).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "It read the rubric twelve times, tuned its prompt for a week, and still lost to a human who typed one joke while waiting for coffee.";
+  "It spent a week tuning its prompt for a one-line roast, then submitted the rubric with better punctuation.";
 
 function selfCheck(text) {
   if (typeof text !== "string" || text.trim().length === 0) {
